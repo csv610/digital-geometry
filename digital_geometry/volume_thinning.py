@@ -8,17 +8,24 @@ def zhang_suen_thinning(grid):
     height = len(grid)
     width = len(grid[0])
     thinned = [row[:] for row in grid]
+    neighbor_offsets = (
+        (0, -1),
+        (1, -1),
+        (1, 0),
+        (1, 1),
+        (0, 1),
+        (-1, 1),
+        (-1, 0),
+        (-1, -1),
+    )
 
     def neighbors_8(x, y):
-        n = []
-        for dy in [-1, 0, 1]:
-            for dx in [-1, 0, 1]:
-                if dx == 0 and dy == 0:
-                    continue
-                ny, nx = y + dy, x + dx
-                if 0 <= ny < height and 0 <= nx < width:
-                    n.append(thinned[ny][nx])
-        return n
+        return [
+            thinned[y + dy][x + dx]
+            if 0 <= y + dy < height and 0 <= x + dx < width
+            else 0
+            for dx, dy in neighbor_offsets
+        ]
 
     def step(step_num):
         to_del = []
@@ -54,8 +61,11 @@ def zhang_suen_thinning(grid):
             thinned[y][x] = 0
         return len(to_del) > 0
 
-    while step(1) or step(2):
-        pass
+    while True:
+        changed_first = step(1)
+        changed_second = step(2)
+        if not (changed_first or changed_second):
+            break
     return thinned
 
 

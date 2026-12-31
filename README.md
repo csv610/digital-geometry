@@ -80,26 +80,11 @@ from digital_geometry import canny
 help(canny)  # Shows parameters, returns, examples
 ```
 
-### Textbook
+### Algorithm Reference
 
-A comprehensive undergraduate textbook is available:
-
-**File**: `digital_geometry_comprehensive.md`
-
-**Chapters**:
-1. The Digital World
-2. Topology of Digital Images
-3. Digitization and Grid Representations
-4. Distance and Metrics
-5. Mathematical Morphology
-6. Edge Detection
-
-**Features**:
-- Written for independent study
-- Mathematical proofs
-- Python implementations
-- Exercise sets (theory + programming + projects)
-- Application-focused
+See [`docs/Algorithms.md`](docs/Algorithms.md) for the algorithm catalog and
+[`docs/algorithm_reports/`](docs/algorithm_reports/) for individual algorithm
+notes.
 
 ## Usage Examples
 

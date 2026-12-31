@@ -21,6 +21,7 @@ classifiers = [
 dependencies = [
     "numpy",
     "opencv-python",
+    "scipy",
 ]
 
 [project.optional-dependencies]
